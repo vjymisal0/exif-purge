@@ -71,3 +71,7 @@ MIT
 ## Security and privacy
 
 Use this package before storing or sharing images when metadata privacy matters. Verify the output and remember that pixels can still contain identifying information.
+
+## Support
+
+[Sponsor this project on GitHub](https://github.com/sponsors/vjymisal0).
