@@ -2,7 +2,7 @@
 
 [![npm version](https://img.shields.io/npm/v/exif-purge.svg)](https://www.npmjs.com/package/exif-purge)
 [![npm downloads](https://img.shields.io/npm/dm/exif-purge.svg)](https://www.npmjs.com/package/exif-purge)
-[![CI](https://github.com/vjymisal0/strip-exif/actions/workflows/ci.yml/badge.svg)](https://github.com/vjymisal0/strip-exif/actions/workflows/ci.yml)
+[![CI](https://github.com/vjymisal0/exif-purge/actions/workflows/ci.yml/badge.svg)](https://github.com/vjymisal0/exif-purge/actions/workflows/ci.yml)
 [![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
 
 Strip EXIF, GPS, and other metadata from images before upload or storage - and optionally inspect what's embedded first.

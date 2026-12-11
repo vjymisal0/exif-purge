@@ -1,6 +1,6 @@
 {
   "name": "exif-purge",
-  "version": "1.0.8",
+  "version": "1.0.9",
   "funding": [
     "https://github.com/sponsors/vjymisal0",
     "https://buymeacoffee.com/vjymisal0"
@@ -8,11 +8,11 @@
   "description": "Strip EXIF/GPS/IPTC metadata from images before upload or storage, with an optional read-only inspector",
   "repository": {
     "type": "git",
-    "url": "git+https://github.com/vjymisal0/strip-exif.git"
+    "url": "git+https://github.com/vjymisal0/exif-purge.git"
   },
-  "homepage": "https://github.com/vjymisal0/strip-exif#readme",
+  "homepage": "https://github.com/vjymisal0/exif-purge#readme",
   "bugs": {
-    "url": "https://github.com/vjymisal0/strip-exif/issues"
+    "url": "https://github.com/vjymisal0/exif-purge/issues"
   },
   "type": "module",
   "main": "./src/index.js",
@@ -44,7 +44,11 @@
     "image-processing",
     "sharp"
   ],
-  "author": "Vijay Misal <misalvijay153@gmail.com>",
+  "author": {
+    "name": "Vijay Misal",
+    "email": "misalvijay153@gmail.com",
+    "url": "https://github.com/vjymisal0"
+  },
   "license": "MIT",
   "dependencies": {
     "exifr": "^7.1.3",
