@@ -1,13 +1,17 @@
-# strip-exif
+# exif-purge
 
-## Module format
-
-This package is ESM-only. Use `import` syntax in Node.js projects with `type: module`. CommonJS applications can load it with `await import("exif-purge")`.
-
+[![npm version](https://img.shields.io/npm/v/exif-purge.svg)](https://www.npmjs.com/package/exif-purge)
+[![npm downloads](https://img.shields.io/npm/dm/exif-purge.svg)](https://www.npmjs.com/package/exif-purge)
+[![CI](https://github.com/vjymisal0/strip-exif/actions/workflows/ci.yml/badge.svg)](https://github.com/vjymisal0/strip-exif/actions/workflows/ci.yml)
+[![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
 
 Strip EXIF, GPS, and other metadata from images before upload or storage - and optionally inspect what's embedded first.
 
 Photos taken on phones and cameras routinely embed the exact GPS coordinates where they were shot, plus device make/model and timestamps. Apps that let users upload photos and don't strip this data can leak a user's precise location.
+
+## Module format
+
+This package is ESM-only. Use `import` syntax in Node.js projects with `type: module`. CommonJS applications can load it with `await import("exif-purge")`.
 
 ## Install
 
