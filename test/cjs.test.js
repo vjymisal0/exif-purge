@@ -5,4 +5,5 @@ const require = createRequire(import.meta.url);
 test('CommonJS entry point exposes the public API', () => {
   const api = require('../src/index.cjs');
   assert.equal(typeof api, 'object');
+  assert.deepEqual(Object.keys(api).sort(), ['hasGpsData', 'readExif', 'stripExif']);
 });

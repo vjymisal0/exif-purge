@@ -11,7 +11,7 @@ Photos taken on phones and cameras routinely embed the exact GPS coordinates whe
 
 ## Module format
 
-This package is ESM-only. Use `import` syntax in Node.js projects with `type: module`. CommonJS applications can load it with `await import("exif-purge")`.
+Works with `import` and with `require`. All three functions return promises in both.
 
 ## Install
 
@@ -19,7 +19,7 @@ This package is ESM-only. Use `import` syntax in Node.js projects with `type: mo
 npm install exif-purge
 ```
 
-Requires Node.js >= 18. Uses [`sharp`](https://sharp.pixelplumbing.com/) for image processing and [`exifr`](https://github.com/MikeKovarik/exifr) for reading metadata.
+Requires Node.js 20.9 or later. Uses [`sharp`](https://sharp.pixelplumbing.com/) for image processing and [`exifr`](https://github.com/MikeKovarik/exifr) for reading metadata.
 
 ## Usage
 
@@ -27,7 +27,7 @@ Requires Node.js >= 18. Uses [`sharp`](https://sharp.pixelplumbing.com/) for ima
 import { stripExif, readExif, hasGpsData } from 'exif-purge';
 
 // Remove all EXIF/GPS/IPTC/XMP metadata, get back a clean Buffer.
-// Visual orientation is preserved (rotation is baked into the pixels).
+// EXIF rotation is applied to the pixels, so the photo stays the right way up.
 const cleanBuffer = await stripExif('photo.jpg');
 
 // Inspect what's embedded before you strip it, e.g. to warn a user.
@@ -46,7 +46,12 @@ All three functions accept a file path (`string`), an `http(s)` URL (`string`), 
 
 ### `stripExif(input)`
 
-Returns `Promise<Buffer>` - the image re-encoded with all EXIF, IPTC, and XMP metadata removed. Any EXIF rotation is applied to the pixels first, so the output looks identical to the original, just without the embedded metadata.
+Returns `Promise<Buffer>` - the image re-encoded with all EXIF, IPTC, and XMP metadata removed. Any EXIF rotation is applied to the pixels first, so the photo stays the right way up.
+
+- The image is encoded again in the same format with sharp's default settings (JPEG and WebP quality 80), so a JPEG loses a little quality and its size changes. SVG comes back as PNG.
+- Colours are converted to sRGB and the colour profile is dropped. A 16-bit PNG becomes 8-bit.
+- Animated GIF and WebP files keep all their frames. A multi-page TIFF keeps only its first page.
+- An input that is not an image sharp can decode rejects with sharp's error. The prebuilt sharp does not decode HEIC photos.
 
 ### `readExif(input)`
 
@@ -64,9 +69,13 @@ interface ExifData {
 }
 ```
 
+Reads JPEG, PNG, WebP, AVIF, TIFF and HEIC. Fields that are missing are `null`. An input that cannot be read as an image rejects, so "no location" is never a guess about a file that failed to open.
+
+Only EXIF is read. A location stored only in XMP is not reported, but `stripExif` removes it. `dateTimeOriginal` has no time zone in the file and is read as local time.
+
 ### `hasGpsData(input)`
 
-Returns `Promise<boolean>` - `true` if the image currently embeds GPS coordinates.
+Returns `Promise<boolean>` - `true` if the image's EXIF data holds GPS coordinates. Rejects if the input is not an image.
 
 ## Security and privacy
 
